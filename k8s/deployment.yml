@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openai-flask
+  labels:
+    app: openai-flask
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: openai-flask
+  template:
+    metadata:
+      labels:
+        app: openai-flask
+    spec:
+      containers:
+        - name: openai-flask
+          image: <ACR_LOGIN_SERVER>/openai-flask:latest      # replaced by pipeline
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: openai-secret
+                  key: OPENAI_API_KEY
+            - name: OPENAI_ENDPOINT
+              value: "<OPENAI_ENDPOINT_PLACEHOLDER>"
